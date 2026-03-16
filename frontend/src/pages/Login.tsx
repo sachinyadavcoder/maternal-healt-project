@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Activity } from 'lucide-react';
 import { apiClient } from '../api/client';
 
@@ -10,7 +10,6 @@ const Login: React.FC = () => {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isRegisterMode, setIsRegisterMode] = useState(false);
   const [name, setName] = useState('');
@@ -20,7 +19,6 @@ const Login: React.FC = () => {
     event.preventDefault();
     setError(null);
     setSuccessMessage(null);
-    setIsLoading(true);
 
     try {
       if (isRegisterMode) {
@@ -56,14 +54,15 @@ const Login: React.FC = () => {
         navigate('/doctor-dashboard');
       }
     } catch (err: any) {
+      // Surface backend errors clearly during dev
+      console.error(err);
       const message =
         err?.response?.data?.detail ||
         err?.response?.data?.message ||
         err?.message ||
-        'Request failed.';
+        'Login failed.';
       setError(message);
     } finally {
-      setIsLoading(false);
     }
   };
 
